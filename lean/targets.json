@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4c0009259ca4d6a7ff66a3e6772d91373c904fd2d74bf30551c3891ac6282d38",
-      "source": {
-        "revision": "c2e6cbc12e5fdc119b78f07d94c8d0fe858ba572",
-        "path": "README.md",
-        "sha256": "bcaa712c6450491c89693d08bbcf3f95365ca4be0ed641dd2b4a34cf70f9ecb0",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section VI, item 2, equation (2) and the limit introduced by “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. The question here is the existence of the limit under equation (2).",
-        "prior_credit": "Erdős asked whether the limit exists under the two-sided bound in equation (2) and separately asked for its value. He described the lower bound as easy. Szemerédi and Trotter are cited for the exponential upper bound for the count of line-size profiles from planar point sets."
-      },
       "reading": {
         "en": {
           "statement": "Suppose there are positive real constants $c_3$ and $c_4$ and a threshold $N\\in\\mathbb{N}$ such that $\\exp(c_3\\sqrt n)<f(n)<\\exp(c_4\\sqrt n)$ for every natural number $n\\ge N$. Does there then exist a finite real number $c$ such that $\\lim_{n\\to\\infty}\\frac{\\log f(n)}{\\sqrt n}=c$? Here $\\log$ denotes the natural logarithm.",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于平面直线点数序列增长极限是否存在的问题",
           "value": "若极限存在，取全部确定直线所得的计数有一个统一的主指数增长率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0 或 1 时唯一谱是空列表。可将阈值提高到至少 2，且有限个初始项对 atTop 极限无影响。每条确定直线至少占用一个唯一的无序点对，故谱长至多为 n 取 2，条目均在 2 到 n 之间。每个 n 的谱集合有限。",
+        "correspondence": {
+          "conclusion": "存在实数 c，使沿自然数 n 增至无穷时 log f(n)/√n 收敛到 c。Target.lean 第 28–30 行使用实数自然对数、实数平方根和 Filter.Tendsto。",
+          "correspondence": "英稿第 5、13 行与中稿第 31、35 行给出同一计数、前提与结论。Lean 的有限点集和成员双向条件落实互异点及全部确定直线。",
+          "definitions": "每个恰有 n 个互异点的平面点集产生一份谱。每条至少含两点的不同直线各贡献一个点数。Lean 按非降序保存这些点数，原刊按非升序列出，反转给出一一对应。",
+          "hypotheses": "存在正实数 c₃、c₄ 和共同自然数阈值 N，使所有 n ≥ N 同时满足 exp(c₃√n) < f(n) < exp(c₄√n)。Target.lean 第 24–27 行保留两处严格不等式。",
+          "reviewer": "site-review-R0ksSIgcBw-3AD7keDQeCJIvzwEyOpImo-BI0Qp4PsI",
+          "scope": "冻结命题覆盖原刊条件下的极限存在性。原刊接续的 “and try to determine the value of c.” 是另一个问题。",
+          "source_statement": "Er81 第 12 个 PDF 页（刊本第 35 页）第 VI 节第 2 项，在定义平面计数 f(n) 后写出式（2），并以 “If (2) is correct one should try to prove that” 引出归一化对数的极限。"
+        },
+        "dependencies": "冻结文件只导入 Mathlib，以 Finset、仿射子空间、Multiset.sort、Set.ncard、实分析函数和 Filter.Tendsto 表述命题。Er81 是问法来源。固定上游 733.lean 用于核对计数和历史上界归功。",
+        "domains": "n 与 N 属于自然数，平面为 EuclideanSpace ℝ (Fin 2)，直线为非空的一维实仿射子空间，c₃、c₄ 与极限 c 属于实数。",
+        "evidence": {
+          "audit_sha256": "12c584eebbb71b78029e11031a4ad7d292361addef055781bfa9ca05a7e346c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b5e4c00112643c44954f0806f45a1dcd5ae220b551fd1154aa40a6cc01247bc"
+        },
+        "nonvacuity": "每个 n 都可实现至少一份谱。下界可由一般位置的共线组给出，任选大小 3 至 k+2 的组，取 k = ⌊√n⌋，当 n ≥ 25 时合计至多 n 个点。补足散点并避免组外三点共线，谱中大于 2 的条目复原所选组，因而至少有 2^k 种谱。固定上游记载的 Szemerédi–Trotter 上界适用于更广的序列集合。增大上界指数常数即可在正 n 上得到严格上界。",
+        "preparer": "site-publication-c2e6cbc12e5fdc119b78f07d94c8d0fe858ba572",
+        "reviewer": "site-review-R0ksSIgcBw-3AD7keDQeCJIvzwEyOpImo-BI0Qp4PsI",
+        "source_sha256": "bcaa712c6450491c89693d08bbcf3f95365ca4be0ed641dd2b4a34cf70f9ecb0",
+        "target_digest": "4c0009259ca4d6a7ff66a3e6772d91373c904fd2d74bf30551c3891ac6282d38"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 2, equation (2) and the limit introduced by “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. The question here is the existence of the limit under equation (2).",
+        "path": "README.md",
+        "prior_credit": "Erdős asked whether the limit exists under the two-sided bound in equation (2) and separately asked for its value. He described the lower bound as easy. Szemerédi and Trotter are cited for the exponential upper bound for the count of line-size profiles from planar point sets.",
+        "revision": "c2e6cbc12e5fdc119b78f07d94c8d0fe858ba572",
+        "sha256": "bcaa712c6450491c89693d08bbcf3f95365ca4be0ed641dd2b4a34cf70f9ecb0"
+      },
+      "state": "ready",
+      "target_digest": "4c0009259ca4d6a7ff66a3e6772d91373c904fd2d74bf30551c3891ac6282d38"
     }
   }
 }
