@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n < 2 时直线集为空。n ≥ 2 时，直线集至多有 n 取 2 个元素，每个列表条目在 2 到 n 之间，因此 Set.ncard 表示实际有限基数。",
+      "clause": "all-determined-line-size-profiles",
+      "conclusion": "每个点集只产生一份全直线谱。来自不同点集而相同的谱在集合中计一次。",
+      "definitions": "点集和直线集均为 Finset。lineSize 计算落在线上的点数。lines.val.map 保留不同直线产生的相同点数，sort 将多重集编码为列表，Set.ncard 计算不同列表数。",
+      "dependencies": "原刊式（2）前定义平面 f(n)。Target.lean 第 3–23 行。固定上游 733.lean 第 52–65、79–84 行。",
+      "hypotheses": "互异由 Finset 保证。非空实仿射子空间的方向维数为一，且一条这样的直线当且仅当含至少两点才入选。",
+      "nonvacuity": "可取任意 n 个不同的共线点。这给出 n ≥ 2 时的单项谱 [n]，以及 n < 2 时的空谱。",
+      "quantifiers": "对每个自然数 n，遍历恰有 n 个元素的点集。入谱条件对每一条实仿射直线取双向条件。",
+      "scope_and_credit": "原刊的非升序与冻结稿及 Lean 的非降序以列表反转对应。Erdős 的 f(n) 使用全部确定直线。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = N 也必须满足两界。充分大范围允许忽略 n = 0、1。",
+      "clause": "eventual-strict-two-sided-bounds",
+      "conclusion": "两界的存在性共同触发极限存在性结论。",
+      "definitions": "对 f n 以两个形如 Real.exp (c * Real.sqrt (n : ℝ)) 的指数函数作比较。",
+      "dependencies": "Er81 第 VI 节第 2 项式（2）及紧接的条件句。Target.lean 第 24–27 行。固定上游 733.lean 第 92–106、109–113 行。",
+      "hypotheses": "两个比较符都为 <。正性、共同阈值和两侧界都处在蕴含式的前件内。",
+      "nonvacuity": "一般位置共线组给出 f(n) ≥ 2^⌊√n⌋，当 n ≥ 25 时适用。固定上游引用的上界经增大指数常数后给出严格上界，适用范围可取两界阈值的最大值。",
+      "quantifiers": "先存在两个正实常数及同一个自然数阈值，再对每个达到阈值的自然数同时施加两界。",
+      "scope_and_credit": "Erdős 在原刊称下界容易。Szemerédi 与 Trotter 的归功只覆盖由固定上游文献注记支持的指数上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数序列的有限前缀对 atTop 无影响，n = 0 处的项不影响所问极限。",
+      "clause": "existence-of-the-real-limit",
+      "conclusion": "结论仅要求 ∃ c : ℝ, Filter.Tendsto。若极限存在，两界还给出 c₃ ≤ c ≤ c₄。",
+      "definitions": "被取极限的是 Real.log (f n) / Real.sqrt (n : ℝ)，邻域滤子 nhds c 给出实数收敛。",
+      "dependencies": "Er81 式（2）后的等式、条件引语及下一句。Target.lean 第 24–30 行。",
+      "hypotheses": "存在性结论位于式（2）的完整前件之后。两界也给出 f(n) 的最终正性。",
+      "nonvacuity": "充分大时归一化对数位于两个正实常数之间，收敛仍是待证的额外性质。",
+      "quantifiers": "在式（2）的两界下存在有限实数 c，收敛沿 n : ℕ 的 atTop 滤子。",
+      "scope_and_credit": "Erdős 另问确定 c 的值。本冻结命题只登记条件极限的存在性，Szemerédi–Trotter 的上界归功不延伸到极限。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b5e4c00112643c44954f0806f45a1dcd5ae220b551fd1154aa40a6cc01247bc",
+  "repository": "lean4human/L4H-20261215-094128-9181-ErdosPlanarLineSizeSequenceGrowthLimit",
+  "reviewer_operation": "site-review-R0ksSIgcBw-3AD7keDQeCJIvzwEyOpImo-BI0Qp4PsI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊先令任意两点确定一条直线，再按全部确定直线的点数列谱并定义 f(n)。其式（2）给出上下两个严格的 √n 指数界，紧随的 “If (2) is correct one should try to prove that” 将两界设为极限存在性的前提。原刊还在下一句另问 c 的值。英稿第 5、13、19–21 行与中稿第 31、35、39 行对应这一定义及条件式存在性范围。Lean 第 3–30 行表达全部定义和量词。固定上游第 79–84 行核对全直线计数，第 92–106 行支持仅对指数上界的归功，第 122–125 行的无显式前提变体用于比较问法。",
+  "source_digest": "bcaa712c6450491c89693d08bbcf3f95365ca4be0ed641dd2b4a34cf70f9ecb0",
+  "target_id": "proposition"
+}
