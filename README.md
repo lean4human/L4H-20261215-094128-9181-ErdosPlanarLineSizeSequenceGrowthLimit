@@ -20,7 +20,7 @@ Location: Section VI, item 2, equation (2) and the limit introduced by “If (2)
 
 Erdős asked whether the limit exists under the two-sided bound in equation (2) and separately asked for its value. He described the lower bound as easy. Szemerédi and Trotter are cited for the exponential upper bound for the count of line-size profiles from planar point sets.
 
-Previous manuscript commit: `0efbf013e143d74db26a9db932efd55f2a86990b`
+Previous manuscript commit: `c2e6cbc12e5fdc119b78f07d94c8d0fe858ba572`
 
 ## 中文题名
 
