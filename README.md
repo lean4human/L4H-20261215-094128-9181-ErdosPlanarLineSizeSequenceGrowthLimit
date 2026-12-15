@@ -2,11 +2,11 @@
 
 ## Original statement
 
-Does the sequence $\log f(n)/\sqrt n$ converge to a finite real limit as $n\to\infty$? Here $\log$ denotes the natural logarithm.
+Suppose there are positive real constants $c_3$ and $c_4$ and a threshold $N\in\mathbb{N}$ such that $\exp(c_3\sqrt n)<f(n)<\exp(c_4\sqrt n)$ for every natural number $n\ge N$. Does there then exist a finite real number $c$ such that $\lim_{n\to\infty}\frac{\log f(n)}{\sqrt n}=c$? Here $\log$ denotes the natural logarithm.
 
 ## Source or original work
 
-Paul Erdős, On the combinatorial problems which I would most like to see solved. Combinatorica 1 (1981), 25–42. Section VI, printed page 35, item 2, displayed limit after equation (2).
+Paul Erdős, On the combinatorial problems which I would most like to see solved. Combinatorica 1 (1981), 25–42. Section VI, item 2, printed page 35, equation (2) and the conditional limit question that follows.
 
 ## Definitions and assumptions
 
@@ -16,11 +16,11 @@ For a set of $n$ distinct points in $\mathbb{R}^2$, take all distinct affine lin
 
 Authors: Paul Erdős
 
-Location: Section VI, item 2, display beginning “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. This entry asks whether the limit exists.
+Location: Section VI, item 2, equation (2) and the limit introduced by “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. The question here is the existence of the limit under equation (2).
 
-Erdős asked for both existence and value. Szemerédi and Trotter supplied the counting upper bound.
+Erdős asked whether the limit exists under the two-sided bound in equation (2) and separately asked for its value. He described the lower bound as easy. Szemerédi and Trotter are cited for the exponential upper bound for the count of line-size profiles from planar point sets.
 
-Previous manuscript commit: `78d85a2df96afff7654e14e57bcaa62700d51f2d`
+Previous manuscript commit: `0efbf013e143d74db26a9db932efd55f2a86990b`
 
 ## 中文题名
 
@@ -28,7 +28,7 @@ Previous manuscript commit: `78d85a2df96afff7654e14e57bcaa62700d51f2d`
 
 ## 中文题面
 
-当 $n\to\infty$ 时，序列 $\log f(n)/\sqrt n$ 是否收敛到一个有限实数？这里 $\log$ 为自然对数。
+假设存在正实常数 $c_3$、$c_4$ 和自然数 $N$，使得每个满足 $n\ge N$ 的自然数 $n$ 都有 $\exp(c_3\sqrt n)<f(n)<\exp(c_4\sqrt n)$。在此前提下，是否存在有限实数 $c$，使得 $\lim_{n\to\infty}\frac{\log f(n)}{\sqrt n}=c$？这里 $\log$ 为自然对数。
 
 ## 中文假设
 
@@ -36,7 +36,7 @@ Previous manuscript commit: `78d85a2df96afff7654e14e57bcaa62700d51f2d`
 
 ## 中文来源说明
 
-保罗·埃尔德什，《我最希望看到解决的组合数学问题》，Combinatorica 第 1 卷（1981），第 25–42 页。第 VI 节，印刷第 35 页，第 2 项式（2）之后所列极限。
+保罗·埃尔德什，《我最希望看到解决的组合数学问题》，Combinatorica 第 1 卷（1981），第 25–42 页。第 VI 节第 2 项，期刊第 35 页式（2）及随后的条件极限问题。
 
 ## Mathematical value
 

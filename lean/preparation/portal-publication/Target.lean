@@ -20,6 +20,11 @@ def Erdos733Target.profiles (n : ℕ) : Set (List ℕ) :=
         sizes = (lines.val.map (Erdos733Target.lineSize points)).sort (· ≤ ·)}
 
 def wishpool_target_prop : Prop :=
-  ∃ c : ℝ, Filter.Tendsto
-    (fun n : ℕ => Real.log ((Erdos733Target.profiles n).ncard : ℝ) / Real.sqrt (n : ℝ))
-    Filter.atTop (nhds c)
+  let f : ℕ → ℝ := fun n => ((Erdos733Target.profiles n).ncard : ℝ)
+  (∃ (c₃ c₄ : ℝ) (N : ℕ), 0 < c₃ ∧ 0 < c₄ ∧
+    ∀ n : ℕ, N ≤ n →
+      Real.exp (c₃ * Real.sqrt (n : ℝ)) < f n ∧
+        f n < Real.exp (c₄ * Real.sqrt (n : ℝ))) →
+    ∃ c : ℝ, Filter.Tendsto
+      (fun n : ℕ => Real.log (f n) / Real.sqrt (n : ℝ))
+      Filter.atTop (nhds c)
