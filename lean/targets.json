@@ -13,25 +13,25 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "cd33e98ffddddf70b2958a18c718e1777ea4ba135f28d71c6cf2b743a9fcf937",
+      "target_digest": "4c0009259ca4d6a7ff66a3e6772d91373c904fd2d74bf30551c3891ac6282d38",
       "source": {
-        "revision": "0efbf013e143d74db26a9db932efd55f2a86990b",
+        "revision": "c2e6cbc12e5fdc119b78f07d94c8d0fe858ba572",
         "path": "README.md",
-        "sha256": "da180c287f63c87d05276542caade92d7f8cffdfea86c6f373804606a52b0ec0",
+        "sha256": "bcaa712c6450491c89693d08bbcf3f95365ca4be0ed641dd2b4a34cf70f9ecb0",
         "authors": [
           "Paul Erdős"
         ],
-        "locator": "Section VI, item 2, display beginning “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. This entry asks whether the limit exists.",
-        "prior_credit": "Erdős asked for both existence and value. Szemerédi and Trotter supplied the counting upper bound."
+        "locator": "Section VI, item 2, equation (2) and the limit introduced by “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. The question here is the existence of the limit under equation (2).",
+        "prior_credit": "Erdős asked whether the limit exists under the two-sided bound in equation (2) and separately asked for its value. He described the lower bound as easy. Szemerédi and Trotter are cited for the exponential upper bound for the count of line-size profiles from planar point sets."
       },
       "reading": {
         "en": {
-          "statement": "Does the sequence $\\log f(n)/\\sqrt n$ converge to a finite real limit as $n\\to\\infty$? Here $\\log$ denotes the natural logarithm.",
+          "statement": "Suppose there are positive real constants $c_3$ and $c_4$ and a threshold $N\\in\\mathbb{N}$ such that $\\exp(c_3\\sqrt n)<f(n)<\\exp(c_4\\sqrt n)$ for every natural number $n\\ge N$. Does there then exist a finite real number $c$ such that $\\lim_{n\\to\\infty}\\frac{\\log f(n)}{\\sqrt n}=c$? Here $\\log$ denotes the natural logarithm.",
           "title": "Erdős’s question on the existence of a planar line-size sequence growth limit",
           "value": "Convergence would identify a single leading exponential rate for the original count over all determined lines."
         },
         "zh": {
-          "statement": "当 $n\\to\\infty$ 时，序列 $\\log f(n)/\\sqrt n$ 是否收敛到一个有限实数？这里 $\\log$ 为自然对数。",
+          "statement": "假设存在正实常数 $c_3$、$c_4$ 和自然数 $N$，使得每个满足 $n\\ge N$ 的自然数 $n$ 都有 $\\exp(c_3\\sqrt n)<f(n)<\\exp(c_4\\sqrt n)$。在此前提下，是否存在有限实数 $c$，使得 $\\lim_{n\\to\\infty}\\frac{\\log f(n)}{\\sqrt n}=c$？这里 $\\log$ 为自然对数。",
           "title": "埃尔德什关于平面直线点数序列增长极限是否存在的问题",
           "value": "若极限存在，取全部确定直线所得的计数有一个统一的主指数增长率。"
         }
