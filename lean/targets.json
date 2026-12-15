@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-094128-9181-ErdosPlanarLineSizeSequenceGrowthLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cd33e98ffddddf70b2958a18c718e1777ea4ba135f28d71c6cf2b743a9fcf937",
+      "source": {
+        "revision": "78d85a2df96afff7654e14e57bcaa62700d51f2d",
+        "path": "README.md",
+        "sha256": "5c9b69df642fb0aa63109082bd6dd74293222a1a249d23645b7deb8b51b52123",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 2, display beginning “If (2) is correct one should try to prove that”, printed page 35, archive PDF page 12. This entry asks whether the limit exists.",
+        "prior_credit": "Erdős asked for both existence and value. Szemerédi and Trotter supplied the counting upper bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the sequence $\\log f(n)/\\sqrt n$ converge to a finite real limit as $n\\to\\infty$? Here $\\log$ denotes the natural logarithm.",
+          "title": "Erdős’s question on the existence of a planar line-size sequence growth limit",
+          "value": "Convergence would identify a single leading exponential rate for the original count over all determined lines."
+        },
+        "zh": {
+          "statement": "当 $n\\to\\infty$ 时，序列 $\\log f(n)/\\sqrt n$ 是否收敛到一个有限实数？这里 $\\log$ 为自然对数。",
+          "title": "埃尔德什关于平面直线点数序列增长极限是否存在的问题",
+          "value": "若极限存在，取全部确定直线所得的计数有一个统一的主指数增长率。"
+        }
+      }
+    }
+  }
 }
